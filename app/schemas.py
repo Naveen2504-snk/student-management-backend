@@ -1,0 +1,27 @@
+from pydantic import BaseModel, EmailStr, Field, field_validator
+
+
+class StudentCreate(BaseModel):
+    """Schema for creating a new student."""
+
+    name: str = Field(..., min_length=1, max_length=100)
+    email: EmailStr
+    age: int = Field(..., ge=1, le=120)
+
+    @field_validator("name")
+    @classmethod
+    def name_must_not_be_blank(cls, value: str) -> str:
+        """Trim whitespace and ensure name is not empty."""
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Name cannot be blank")
+        return cleaned
+
+
+class StudentResponse(BaseModel):
+    """Schema returned for a student record."""
+
+    id: int
+    name: str
+    email: str
+    age: int
