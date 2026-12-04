@@ -11,8 +11,8 @@ class StudentCreate(BaseModel):
     @field_validator("name")
     @classmethod
     def name_must_not_be_blank(cls, value: str) -> str:
-        """Trim whitespace and ensure name is not empty."""
-        cleaned = value.strip()
+        """Normalize whitespace and ensure name is not empty."""
+        cleaned = " ".join(value.split())
         if not cleaned:
             raise ValueError("Name cannot be blank")
         return cleaned
