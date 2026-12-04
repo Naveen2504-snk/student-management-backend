@@ -66,6 +66,22 @@ def test_add_duplicate_email_returns_conflict(client: TestClient) -> None:
     assert second.json()["detail"] == "A student with this email already exists."
 
 
+def test_add_duplicate_email_case_insensitive_returns_conflict(client: TestClient) -> None:
+    first = client.post(
+        "/students",
+        json={"name": "Meera", "email": "Meera@Example.com", "age": 22},
+    )
+    assert first.status_code == 201
+    assert first.json()["email"] == "meera@example.com"
+
+    second = client.post(
+        "/students",
+        json={"name": "Meera Duplicate", "email": "meera@example.com", "age": 23},
+    )
+    assert second.status_code == 409
+    assert second.json()["detail"] == "A student with this email already exists."
+
+
 def test_delete_student(client: TestClient) -> None:
     created = client.post(
         "/students",
