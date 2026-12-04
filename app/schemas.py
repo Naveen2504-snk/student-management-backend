@@ -17,6 +17,12 @@ class StudentCreate(BaseModel):
             raise ValueError("Name cannot be blank")
         return cleaned
 
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls, value: EmailStr) -> str:
+        """Normalize email addresses to lowercase for consistent duplicate checks."""
+        return str(value).strip().lower()
+
 
 class StudentResponse(BaseModel):
     """Schema returned for a student record."""
