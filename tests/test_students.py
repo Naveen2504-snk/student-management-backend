@@ -101,3 +101,12 @@ def test_delete_nonexistent_student_returns_404(client: TestClient) -> None:
     response = client.delete("/students/999")
     assert response.status_code == 404
     assert response.json()["detail"] == "Student not found."
+
+
+def test_add_student_normalizes_name_whitespace(client: TestClient) -> None:
+    response = client.post(
+        "/students",
+        json={"name": "  Aarav   Kumar  ", "email": "aarav.space@example.com", "age": 20},
+    )
+    assert response.status_code == 201
+    assert response.json()["name"] == "Aarav Kumar"
